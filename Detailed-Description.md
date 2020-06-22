@@ -5,7 +5,7 @@
 
 ## TreeBankDrawable
 
-İşaretlenmiş TreeBank'ı yüklemek için
+To load an annotated TreeBank:
 
 	TreeBankDrawable(folder: str, String pattern: str)
 	a = TreeBankDrawable("/Turkish-Phrase", ".train")
@@ -13,7 +13,7 @@
 	TreeBankDrawable(folder: str)
 	a = new TreeBankDrawable("/Turkish-Phrase")
 
-Bir TreeBankDrawable'daki tüm ağaçlara erişmek için
+To access all the trees in a TreeBankDrawable:
 
 	for i in range(a.sentenceCount()):
 		parseTree = a.get(i);
@@ -22,82 +22,82 @@ Bir TreeBankDrawable'daki tüm ağaçlara erişmek için
 
 ## ParseTreeDrawable
 
-Kaydedilmiş bir ParseTreeDrawable'yi yüklemek için
+To load a saved ParseTreeDrawable:
 
 	ParseTreeDrawable(file: str)
 	
-kullanılır. Genel olarak tek tek ParseTree yüklemek yerine yukarıda anlatıldığı gibi bir TreeBankDrawable yüklemek daha mantıklıdır.
+is used. Usually it is more useful to load TreeBankDrawable as explained above than to load ParseTree one by one.
 
-Bir ParseTreeDrawable'nin düğüm sayısını
+To find the node number of a ParseTreeDrawable:
 
 	nodeCount() -> int
 	
-yaprak sayısını 
+the leaf number of a ParseTreeDrawable:
 
 	leafCount() -> int
 	
-içinde yer alan kelime sayısını da
+the word count in a ParseTreeDrawable:
 
 	wordCount(excludeStopWords: bool) -> int
 	
-metodları ile bulabiliriz.
+above methods can be used.
 
 ## LayerInfo
 
-İşaretlenmiş bir kelimenin bilgileri LayerInfo sınıfında tutulur. İşaretlenmiş kelimenin morfolojik
-analizi
+Information of an annotated word is kept in LayerInfo class. To access the morphological analysis
+of the annotated word:
 
 	getMorphologicalParseAt(index: int) -> MorphologicalParse
 
-İşaretlenmiş kelimenin anlamı
+meaning of an annotated word:
 
 	getSemanticAt(self, index: int) -> str
 
-İşaretlenmiş kelimenin özne, dolaylı tümleç, vs. shallow parse tagı
+the shallow parse tag (e.g., subject, indirect object etc.) of annotated word: 
 
 	getShallowParseAt(self, index: int) -> str
 
-İşaretlenmiş kelimenin argüman tagı
+the argument tag of the annotated word:
 
 	getArgumentAt(self, index: int) -> Argument
 	
-Bir düğümdeki kelime sayısı
+the word count in a node:
 
 	getNumberOfWords(self) -> int
 
 ## Automatic Annotation
 
-Bir cümlenin argümanlarını otomatik olarak belirlemek için
+To assign the arguments of a sentence automatically:
 
 	TurkishAutoArgument(self, secondLanguage: ViewLayerType)
 
-sınıfı kullanılır. 
+above class is used. 
 
 	autoArgument(self, parseTree: ParseTreeDrawable, frameset: Frameset)
 
-ile ağacın argümanları otomatik olarak işaretlenir.
+With above line, the arguments of the tree are annotated automatically.
 
-Bir cümlede adlandırılmış varlık tanıma yapmak için
+To apply named entity recognition to a sentence:
 
 	TurkishSentenceAutoNER(self, secondLanguage: ViewLayerType)
 
-sınıfı kullanılır. Örneğin,
+above class is used. For example,
 
 	a = TurkishTreeAutoNER()
 	a.autoNER(parseTree)
 
-ile ağacın varlık tanıma otomatik olarak yapılır.
+with the above code, automatic named entity recognition of a tree can be made.
 
-Bir cümlede anlamsal işaretleme için
+To make semantic annotation in a sentence:
 
 	TurkishTreeAutoSemantic()
 
-sınıfı kullanılır. Örneğin,
+above class can be used. For example,
 
 	a = TurkishTreeAutoSemantic()
 	a.autoSemantic(parseTree)
 
-ile ağacın anlamsal işaretleme otomatik olarak yapılır.
+with above code, automatic semantic annotation of the tree can be made.
 
 ## Cite
 If you use this resource on your research, please cite the following paper: 
